@@ -1,0 +1,92 @@
+{
+  "networks": {
+    "mainnet": {
+      "rpcUrl": "https://mainnet.infura.io/v3/YOUR_PROJECT_ID",
+      "chainId": 1,
+      "explorer": "https://etherscan.io"
+    },
+    "goerli": {
+      "rpcUrl": "https://goerli.infura.io/v3/YOUR_PROJECT_ID",
+      "chainId": 5,
+      "explorer": "https://goerli.etherscan.io"
+    },
+    "polygon": {
+      "rpcUrl": "https://polygon-mainnet.infura.io/v3/YOUR_PROJECT_ID",
+      "chainId": 137,
+      "explorer": "https://polygonscan.com"
+    },
+    "bsc": {
+      "rpcUrl": "https://bsc-dataseed.binance.org",
+      "chainId": 56,
+      "explorer": "https://bscscan.com"
+    }
+  },
+  "contracts": {
+    "MetaNodeStake": {
+      "deployment": {
+        "metaNodePerBlock": "1000000000000000000",
+        "initialRewardAmount": "5000000000000000000000000"
+      },
+      "pools": {
+        "example": [
+          {
+            "name": "USDC Pool",
+            "tokenAddress": "0xA0b86a33E6441c8C06DDD12335682c122a5a56a5",
+            "weight": 100,
+            "minDepositAmount": "100000000",
+            "unstakeLockedBlocks": 100,
+            "decimals": 6
+          },
+          {
+            "name": "WETH Pool",
+            "tokenAddress": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+            "weight": 200,
+            "minDepositAmount": "100000000000000000",
+            "unstakeLockedBlocks": 200,
+            "decimals": 18
+          },
+          {
+            "name": "DAI Pool",
+            "tokenAddress": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+            "weight": 150,
+            "minDepositAmount": "100000000000000000000",
+            "unstakeLockedBlocks": 150,
+            "decimals": 18
+          }
+        ]
+      }
+    }
+  },
+  "gas": {
+    "default": {
+      "gasLimit": 500000,
+      "gasPrice": "20000000000"
+    },
+    "operations": {
+      "stake": {
+        "gasLimit": 300000
+      },
+      "unstake": {
+        "gasLimit": 250000
+      },
+      "claimRewards": {
+        "gasLimit": 200000
+      },
+      "withdraw": {
+        "gasLimit": 200000
+      }
+    }
+  },
+  "ui": {
+    "defaults": {
+      "refreshInterval": 10000,
+      "maxRetries": 3,
+      "timeout": 30000
+    },
+    "display": {
+      "decimals": 4,
+      "currency": "USD",
+      "locale": "en-US"
+    }
+  }
+}
